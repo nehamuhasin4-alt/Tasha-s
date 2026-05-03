@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasha's Café — KAFD, Riyadh</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+–cream: #F5EFE4;
+–warm-white: #FAF7F2;
+–sand: #D9C9A8;
+–taupe: #A8906C;
+–bark: #5C4230;
+–espresso: #1A100A;
+–sage: #7D8C6E;
+–blush: #C9A08C;
+–gold: #B8965A;
+–gold-light: #D4AF72;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–warm-white);
+color: var(–espresso);
+font-family: ‘Jost’, sans-serif;
+font-weight: 300;
+overflow-x: hidden;
+cursor: none;
+}
+
+/* Custom Cursor */
+.cursor {
+width: 10px; height: 10px;
+background: var(–gold);
+border-radius: 50%;
+position: fixed;
+top: 0; left: 0;
+pointer-events: none;
+z-index: 9999;
+transition: transform 0.15s ease, opacity 0.2s;
+mix-blend-mode: multiply;
+}
+.cursor-ring {
+width: 36px; height: 36px;
+border: 1px solid var(–gold);
+border-radius: 50%;
+position: fixed;
+top: 0; left: 0;
+pointer-events: none;
+z-index: 9998;
+transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+opacity: 0.5;
+}
+
+/* NAV */
+nav {
+position: fixed;
+top: 0; left: 0; right: 0;
+z-index: 100;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 28px 60px;
+mix-blend-mode: normal;
+}
+nav::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: linear-gradient(to bottom, rgba(26,16,10,0.45) 0%, transparent 100%);
+pointer-events: none;
+}
+.nav-logo {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.6rem;
+font-weight: 300;
+letter-spacing: 0.25em;
+color: var(–cream);
+text-transform: uppercase;
+position: relative;
+}
+.nav-links {
+display: flex;
+gap: 40px;
+list-style: none;
+position: relative;
+}
+.nav-links a {
+font-size: 0.7rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–cream);
+text-decoration: none;
+opacity: 0.85;
+transition: opacity 0.2s;
+}
+.nav-links a:hover { opacity: 1; }
+.nav-reserve {
+font-size: 0.7rem;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(–cream);
+background: transparent;
+border: 1px solid rgba(245,239,228,0.5);
+padding: 10px 24px;
+cursor: none;
+transition: all 0.3s ease;
+position: relative;
+}
+.nav-reserve:hover { background: var(–gold); border-color: var(–gold); }
+
+/* HERO */
+.hero {
+height: 100vh;
+position: relative;
+display: flex;
+align-items: flex-end;
+overflow: hidden;
+}
+.hero-bg {
+position: absolute;
+inset: 0;
+background:
+linear-gradient(160deg, rgba(26,16,10,0.3) 0%, rgba(92,66,48,0.15) 50%, rgba(26,16,10,0.6) 100%),
+url(‘https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1600&q=80’) center/cover no-repeat;
+transform: scale(1.05);
+animation: heroZoom 14s ease-out forwards;
+}
+@keyframes heroZoom {
+from { transform: scale(1.08); }
+to { transform: scale(1.0); }
+}
+.hero-content {
+position: relative;
+padding: 0 60px 90px;
+animation: fadeUp 1.4s 0.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(40px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow {
+font-size: 0.65rem;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+color: var(–gold-light);
+margin-bottom: 20px;
+display: flex;
+align-items: center;
+gap: 14px;
+}
+.hero-eyebrow::before {
+content: ‘’;
+width: 40px; height: 1px;
+background: var(–gold-light);
+}
+.hero-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(4rem, 9vw, 8rem);
+font-weight: 300;
+line-height: 0.92;
+color: var(–cream);
+letter-spacing: -0.01em;
+margin-bottom: 30px;
+}
+.hero-title em {
+font-style: italic;
+color: var(–sand);
+}
+.hero-sub {
+font-size: 0.8rem;
+letter-spacing: 0.12em;
+color: rgba(245,239,228,0.7);
+max-width: 340px;
+line-height: 1.9;
+margin-bottom: 48px;
+}
+.hero-cta {
+display: inline-flex;
+align-items: center;
+gap: 16px;
+font-size: 0.7rem;
+letter-spacing: 0.22em;
+text-transform: uppercase;
+color: var(–cream);
+text-decoration: none;
+border-bottom: 1px solid rgba(245,239,228,0.4);
+padding-bottom: 10px;
+transition: all 0.3s;
+}
+.hero-cta:hover { color: var(–gold-light); border-color: var(–gold-light); gap: 22px; }
+.hero-cta .arrow { font-size: 1rem; }
+
+.hero-scroll {
+position: absolute;
+right: 60px;
+bottom: 90px;
+writing-mode: vertical-rl;
+font-size: 0.6rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: rgba(245,239,228,0.5);
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.hero-scroll::after {
+content: ‘’;
+width: 1px;
+height: 60px;
+background: rgba(245,239,228,0.3);
+animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+0% { transform: scaleY(0); transform-origin: top; }
+50% { transform: scaleY(1); transform-origin: top; }
+51% { transform-origin: bottom; }
+100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* MARQUEE */
+.marquee-wrap {
+background: var(–bark);
+overflow: hidden;
+padding: 18px 0;
+border-top: 1px solid rgba(184,150,90,0.2);
+border-bottom: 1px solid rgba(184,150,90,0.2);
+}
+.marquee-track {
+display: flex;
+white-space: nowrap;
+animation: marquee 28s linear infinite;
+}
+.marquee-item {
+font-family: ‘Cormorant Garamond’, serif;
+font-style: italic;
+font-size: 1.1rem;
+color: var(–sand);
+padding: 0 50px;
+}
+.marquee-dot {
+color: var(–gold);
+padding: 0 20px;
+}
+@keyframes marquee {
+from { transform: translateX(0); }
+to { transform: translateX(-50%); }
+}
+
+/* ABOUT */
+.about {
+display: grid;
+grid-template-columns: 1fr 1fr;
+min-height: 90vh;
+}
+.about-image {
+position: relative;
+overflow: hidden;
+}
+.about-image img {
+width: 100%; height: 100%;
+object-fit: cover;
+transition: transform 0.8s ease;
+}
+.about-image:hover img { transform: scale(1.04); }
+.about-image-label {
+position: absolute;
+bottom: 40px; left: 40px;
+background: var(–warm-white);
+padding: 14px 22px;
+font-size: 0.6rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–bark);
+}
+.about-text {
+background: var(–cream);
+padding: 100px 80px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+.section-label {
+font-size: 0.6rem;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 24px;
+display: flex;
+align-items: center;
+gap: 14px;
+}
+.section-label::before {
+content: ‘’;
+width: 30px; height: 1px;
+background: var(–gold);
+}
+.about-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(2.4rem, 4vw, 3.6rem);
+font-weight: 300;
+line-height: 1.15;
+color: var(–espresso);
+margin-bottom: 32px;
+}
+.about-title em { font-style: italic; color: var(–taupe); }
+.about-body {
+font-size: 0.85rem;
+line-height: 2;
+color: var(–bark);
+max-width: 420px;
+margin-bottom: 48px;
+}
+.about-stats {
+display: flex;
+gap: 50px;
+border-top: 1px solid var(–sand);
+padding-top: 40px;
+}
+.stat-num {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 2.8rem;
+font-weight: 300;
+color: var(–espresso);
+line-height: 1;
+}
+.stat-label {
+font-size: 0.6rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–taupe);
+margin-top: 8px;
+}
+
+/* MENU SECTION */
+.menu-section {
+background: var(–espresso);
+padding: 120px 60px;
+}
+.menu-header {
+text-align: center;
+margin-bottom: 80px;
+}
+.menu-header .section-label { justify-content: center; }
+.menu-header .section-label::before { display: none; }
+.menu-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(3rem, 5vw, 5rem);
+font-weight: 300;
+color: var(–cream);
+margin-top: 16px;
+}
+.menu-title em { font-style: italic; color: var(–gold-light); }
+
+.menu-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 2px;
+max-width: 1200px;
+margin: 0 auto;
+}
+.menu-card {
+position: relative;
+overflow: hidden;
+aspect-ratio: 3/4;
+cursor: none;
+}
+.menu-card img {
+width: 100%; height: 100%;
+object-fit: cover;
+transition: transform 0.7s cubic-bezier(0.16,1,0.3,1);
+filter: brightness(0.75);
+}
+.menu-card:hover img { transform: scale(1.08); filter: brightness(0.55); }
+.menu-card-overlay {
+position: absolute;
+inset: 0;
+background: linear-gradient(to top, rgba(26,16,10,0.9) 0%, transparent 60%);
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+padding: 36px 30px;
+transition: all 0.4s ease;
+}
+.menu-card-tag {
+font-size: 0.55rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–gold-light);
+margin-bottom: 10px;
+}
+.menu-card-name {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.8rem;
+font-weight: 300;
+color: var(–cream);
+line-height: 1.2;
+margin-bottom: 12px;
+}
+.menu-card-desc {
+font-size: 0.75rem;
+color: rgba(245,239,228,0.6);
+line-height: 1.7;
+opacity: 0;
+transform: translateY(10px);
+transition: all 0.4s 0.05s ease;
+}
+.menu-card:hover .menu-card-desc { opacity: 1; transform: translateY(0); }
+.menu-card-price {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.3rem;
+color: var(–gold-light);
+margin-top: 14px;
+}
+
+/* EXPERIENCE */
+.experience {
+padding: 140px 60px;
+background: var(–warm-white);
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 100px;
+align-items: center;
+}
+.experience-left {}
+.exp-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+font-weight: 300;
+color: var(–espresso);
+line-height: 1.1;
+margin-bottom: 40px;
+}
+.exp-title em { font-style: italic; color: var(–taupe); }
+.exp-features {
+display: flex;
+flex-direction: column;
+gap: 0;
+}
+.exp-feature {
+display: grid;
+grid-template-columns: 60px 1fr;
+gap: 24px;
+padding: 28px 0;
+border-bottom: 1px solid var(–sand);
+align-items: start;
+}
+.exp-num {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 2rem;
+font-weight: 300;
+color: var(–sand);
+line-height: 1;
+}
+.exp-feature-title {
+font-size: 0.75rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–espresso);
+margin-bottom: 8px;
+}
+.exp-feature-desc {
+font-size: 0.8rem;
+line-height: 1.85;
+color: var(–taupe);
+}
+
+.experience-right {
+display: grid;
+grid-template-columns: 1fr 1fr;
+grid-template-rows: auto auto;
+gap: 12px;
+}
+.exp-img {
+overflow: hidden;
+}
+.exp-img:first-child {
+grid-column: 1 / -1;
+height: 320px;
+}
+.exp-img:nth-child(2), .exp-img:nth-child(3) {
+height: 200px;
+}
+.exp-img img {
+width: 100%; height: 100%;
+object-fit: cover;
+transition: transform 0.6s ease;
+}
+.exp-img:hover img { transform: scale(1.06); }
+
+/* LOCATION */
+.location-section {
+background: var(–bark);
+padding: 120px 60px;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 80px;
+align-items: center;
+}
+.loc-label { color: var(–sand); }
+.loc-label::before { background: var(–sand); }
+.loc-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(2.4rem, 4vw, 3.8rem);
+font-weight: 300;
+color: var(–cream);
+line-height: 1.15;
+margin-bottom: 32px;
+}
+.loc-details {
+display: flex;
+flex-direction: column;
+gap: 28px;
+margin-bottom: 48px;
+}
+.loc-detail {
+display: flex;
+gap: 20px;
+align-items: flex-start;
+}
+.loc-icon {
+width: 36px; height: 36px;
+border: 1px solid rgba(217,201,168,0.3);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 0.85rem;
+color: var(–gold-light);
+flex-shrink: 0;
+margin-top: 2px;
+}
+.loc-detail-title {
+font-size: 0.6rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–gold-light);
+margin-bottom: 6px;
+}
+.loc-detail-body {
+font-size: 0.82rem;
+color: rgba(217,201,168,0.75);
+line-height: 1.75;
+}
+.loc-btn {
+display: inline-flex;
+align-items: center;
+gap: 14px;
+font-size: 0.7rem;
+letter-spacing: 0.22em;
+text-transform: uppercase;
+color: var(–cream);
+background: var(–gold);
+border: none;
+padding: 18px 36px;
+cursor: none;
+transition: background 0.3s;
+text-decoration: none;
+}
+.loc-btn:hover { background: var(–gold-light); }
+
+.map-placeholder {
+background: rgba(26,16,10,0.4);
+border: 1px solid rgba(217,201,168,0.15);
+height: 440px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 16px;
+position: relative;
+overflow: hidden;
+}
+.map-placeholder::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: radial-gradient(ellipse at center, rgba(184,150,90,0.08) 0%, transparent 70%);
+}
+.map-pin { font-size: 2.5rem; }
+.map-label {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.4rem;
+color: var(–sand);
+text-align: center;
+}
+.map-sub {
+font-size: 0.65rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: rgba(217,201,168,0.4);
+text-align: center;
+}
+.map-grid-lines {
+position: absolute;
+inset: 0;
+background-image:
+linear-gradient(rgba(184,150,90,0.05) 1px, transparent 1px),
+linear-gradient(90deg, rgba(184,150,90,0.05) 1px, transparent 1px);
+background-size: 40px 40px;
+}
+
+/* RESERVATION */
+.reservation {
+background: var(–cream);
+padding: 130px 60px;
+text-align: center;
+}
+.res-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(3rem, 6vw, 5.5rem);
+font-weight: 300;
+color: var(–espresso);
+line-height: 1.05;
+margin-bottom: 24px;
+}
+.res-title em { font-style: italic; color: var(–taupe); }
+.res-sub {
+font-size: 0.8rem;
+color: var(–taupe);
+letter-spacing: 0.08em;
+margin-bottom: 60px;
+line-height: 1.9;
+}
+.res-form {
+display: flex;
+gap: 0;
+max-width: 680px;
+margin: 0 auto 50px;
+border: 1px solid var(–sand);
+}
+.res-input {
+flex: 1;
+border: none;
+background: transparent;
+padding: 20px 28px;
+font-family: ‘Jost’, sans-serif;
+font-size: 0.8rem;
+letter-spacing: 0.08em;
+color: var(–espresso);
+outline: none;
+}
+.res-input::placeholder { color: var(–taupe); opacity: 0.6; }
+.res-divider { width: 1px; background: var(–sand); }
+.res-submit {
+background: var(–espresso);
+border: none;
+color: var(–cream);
+padding: 20px 36px;
+font-family: ‘Jost’, sans-serif;
+font-size: 0.65rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+cursor: none;
+transition: background 0.3s;
+}
+.res-submit:hover { background: var(–bark); }
+
+.hours-grid {
+display: flex;
+justify-content: center;
+gap: 60px;
+padding-top: 60px;
+border-top: 1px solid var(–sand);
+max-width: 680px;
+margin: 0 auto;
+}
+.hour-item { text-align: center; }
+.hour-day {
+font-size: 0.6rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 10px;
+}
+.hour-time {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.4rem;
+font-weight: 300;
+color: var(–espresso);
+}
+
+/* FOOTER */
+footer {
+background: var(–espresso);
+padding: 80px 60px 40px;
+}
+.footer-top {
+display: grid;
+grid-template-columns: 2fr 1fr 1fr 1fr;
+gap: 60px;
+padding-bottom: 60px;
+border-bottom: 1px solid rgba(217,201,168,0.1);
+margin-bottom: 40px;
+}
+.footer-brand {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 2rem;
+font-weight: 300;
+letter-spacing: 0.2em;
+color: var(–cream);
+text-transform: uppercase;
+margin-bottom: 20px;
+}
+.footer-tagline {
+font-size: 0.75rem;
+color: rgba(217,201,168,0.5);
+line-height: 1.8;
+max-width: 240px;
+}
+.footer-col-title {
+font-size: 0.58rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 24px;
+}
+.footer-links {
+list-style: none;
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+.footer-links a {
+font-size: 0.78rem;
+color: rgba(217,201,168,0.55);
+text-decoration: none;
+transition: color 0.2s;
+letter-spacing: 0.05em;
+}
+.footer-links a:hover { color: var(–cream); }
+.footer-bottom {
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.footer-copy {
+font-size: 0.65rem;
+color: rgba(217,201,168,0.3);
+letter-spacing: 0.1em;
+}
+.social-links {
+display: flex;
+gap: 20px;
+}
+.social-links a {
+font-size: 0.65rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: rgba(217,201,168,0.4);
+text-decoration: none;
+transition: color 0.2s;
+}
+.social-links a:hover { color: var(–gold-light); }
+
+/* SCROLL REVEAL */
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+@media (max-width: 900px) {
+nav { padding: 24px 30px; }
+.nav-links { display: none; }
+.hero-content { padding: 0 30px 70px; }
+.about, .location-section, .experience { grid-template-columns: 1fr; }
+.menu-grid { grid-template-columns: 1fr 1fr; }
+.footer-top { grid-template-columns: 1fr 1fr; }
+.experience { padding: 80px 30px; gap: 50px; }
+.location-section { padding: 80px 30px; }
+.reservation { padding: 80px 30px; }
+.res-form { flex-direction: column; }
+.hours-grid { gap: 30px; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+
+<nav>
+  <div class="nav-logo">Tasha's</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#reserve">Reserve</a></li>
+  </ul>
+  <button class="nav-reserve" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Book a Table</button>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">KAFD · Riyadh · Est. 2024</div>
+    <h1 class="hero-title">
+      Where every<br>sip tells a<br><em>story.</em>
+    </h1>
+    <p class="hero-sub">A sanctuary of flavour and warmth nestled in the heart of King Abdullah Financial District.</p>
+    <a href="#menu" class="hero-cta">Explore the Menu <span class="arrow">→</span></a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- MARQUEE -->
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">All Day Breakfast</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Artisan Coffee</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Signature Brunch</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Seasonal Menus</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Crafted Pastries</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">KAFD Riyadh</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">All Day Breakfast</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Artisan Coffee</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Signature Brunch</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Seasonal Menus</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Crafted Pastries</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">KAFD Riyadh</span><span class="marquee-dot">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+
+<section class="about">
+  <div class="about-image">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=80" alt="Café interior" loading="lazy">
+    <div class="about-image-label">KAFD · Ground Floor</div>
+  </div>
+  <div class="about-text">
+    <div class="section-label reveal">Our Story</div>
+    <h2 class="about-title reveal reveal-delay-1">More than a café.<br><em>A feeling.</em></h2>
+    <p class="about-body reveal reveal-delay-2">Tasha's is a love letter to the unhurried morning, the shared meal, and the art of gathering. Born in Dubai and now calling KAFD Riyadh home, we bring our signature warmth, carefully sourced ingredients, and menus that celebrate every hour of the day.</p>
+    <div class="about-stats reveal reveal-delay-3">
+      <div>
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Years of craft</div>
+      </div>
+      <div>
+        <div class="stat-num">7</div>
+        <div class="stat-label">Locations</div>
+      </div>
+      <div>
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Memories made</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <div class="section-label reveal" style="color:var(--gold-light)">What we serve</div>
+    <h2 class="menu-title reveal reveal-delay-1">A menu made<br>with <em>intention.</em></h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card reveal">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Brunch" loading="lazy">
+      <div class="menu-card-overlay">
+        <div class="menu-card-tag">Signature</div>
+        <div class="menu-card-name">Tasha's<br>Brunch Board</div>
+        <div class="menu-card-desc">A lavish spread of house-cured salmon, whipped labneh, seasonal fruit, and warm sourdough.</div>
+        <div class="menu-card-price">SAR 98</div>
+      </div>
+    </div>
+    <div class="menu-card reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=600&q=80" alt="Coffee" loading="lazy">
+      <div class="menu-card-overlay">
+        <div class="menu-card-tag">Artisan Coffee</div>
+        <div class="menu-card-name">Iced Rose<br>Latte</div>
+        <div class="menu-card-desc">Single-origin espresso pulled over rose water and oat milk, served over hand-chipped ice.</div>
+        <div class="menu-card-price">SAR 34</div>
+      </div>
+    </div>
+    <div class="menu-card reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" alt="Pancakes" loading="lazy">
+      <div class="menu-card-overlay">
+        <div class="menu-card-tag">All-day Breakfast</div>
+        <div class="menu-card-name">Ricotta<br>Hotcakes</div>
+        <div class="menu-card-desc">Fluffy ricotta pancakes with honeycomb butter, candied pecans, and seasonal berries.</div>
+        <div class="menu-card-price">SAR 72</div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:60px;">
+    <a href="#" class="hero-cta" style="color:var(--sand); border-color:rgba(217,201,168,0.3);">View Full Menu <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section class="experience" id="experience">
+  <div class="experience-left">
+    <div class="section-label reveal">The Tasha's way</div>
+    <h2 class="exp-title reveal reveal-delay-1">Designed for<br>the <em>unhurried.</em></h2>
+    <div class="exp-features">
+      <div class="exp-feature reveal">
+        <div class="exp-num">01</div>
+        <div>
+          <div class="exp-feature-title">All-Day Dining</div>
+          <div class="exp-feature-desc">From the first coffee of the morning to a long, lazy lunch — we're here for every part of your day.</div>
+        </div>
+      </div>
+      <div class="exp-feature reveal reveal-delay-1">
+        <div class="exp-num">02</div>
+        <div>
+          <div class="exp-feature-title">Seasonal Ingredients</div>
+          <div class="exp-feature-desc">Our menu evolves with the seasons, celebrating the finest produce from trusted suppliers.</div>
+        </div>
+      </div>
+      <div class="exp-feature reveal reveal-delay-2">
+        <div class="exp-num">03</div>
+        <div>
+          <div class="exp-feature-title">Private Dining</div>
+          <div class="exp-feature-desc">Host intimate gatherings in our beautifully appointed private dining space at KAFD.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="experience-right reveal">
+    <div class="exp-img">
+      <img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=900&q=80" alt="Interior" loading="lazy">
+    </div>
+    <div class="exp-img">
+      <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=500&q=80" alt="Coffee craft" loading="lazy">
+    </div>
+    <div class="exp-img">
+      <img src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=500&q=80" alt="Food detail" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+
+<section class="location-section" id="location">
+  <div>
+    <div class="section-label loc-label reveal">Find us</div>
+    <h2 class="loc-title reveal reveal-delay-1">In the heart<br>of KAFD.</h2>
+    <div class="loc-details">
+      <div class="loc-detail reveal">
+        <div class="loc-icon">📍</div>
+        <div>
+          <div class="loc-detail-title">Address</div>
+          <div class="loc-detail-body">King Abdullah Financial District<br>Northern Ring Branch Road<br>Riyadh, Saudi Arabia</div>
+        </div>
+      </div>
+      <div class="loc-detail reveal reveal-delay-1">
+        <div class="loc-icon">🕐</div>
+        <div>
+          <div class="loc-detail-title">Hours</div>
+          <div class="loc-detail-body">Sunday – Thursday: 7:00 AM – 11:00 PM<br>Friday – Saturday: 8:00 AM – 12:00 AM</div>
+        </div>
+      </div>
+      <div class="loc-detail reveal reveal-delay-2">
+        <div class="loc-icon">📞</div>
+        <div>
+          <div class="loc-detail-title">Contact</div>
+          <div class="loc-detail-body">+966 11 000 0000<br>kafd@tashascafe.com</div>
+        </div>
+      </div>
+    </div>
+    <a href="#" class="loc-btn reveal">Get Directions →</a>
+  </div>
+  <div class="map-placeholder reveal">
+    <div class="map-grid-lines"></div>
+    <div class="map-pin">◆</div>
+    <div class="map-label">Tasha's Café · KAFD</div>
+    <div class="map-sub">King Abdullah Financial District · Riyadh</div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+
+<section class="reservation" id="reserve">
+  <div class="section-label reveal" style="justify-content:center;">Reserve</div>
+  <h2 class="res-title reveal reveal-delay-1">Join us<br>for <em>something</em><br>special.</h2>
+  <p class="res-sub reveal reveal-delay-2">Tables fill quickly. Book ahead and we'll take care of the rest.</p>
+  <div class="res-form reveal reveal-delay-3">
+    <input class="res-input" type="text" placeholder="Your name">
+    <div class="res-divider"></div>
+    <input class="res-input" type="email" placeholder="Email address">
+    <div class="res-divider"></div>
+    <button class="res-submit">Reserve →</button>
+  </div>
+  <div class="hours-grid reveal">
+    <div class="hour-item">
+      <div class="hour-day">Sun – Thu</div>
+      <div class="hour-time">7am – 11pm</div>
+    </div>
+    <div class="hour-item">
+      <div class="hour-day">Fri – Sat</div>
+      <div class="hour-time">8am – 12am</div>
+    </div>
+    <div class="hour-item">
+      <div class="hour-day">Phone</div>
+      <div class="hour-time">+966 11 000</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Tasha's</div>
+      <div class="footer-tagline">A place for slow mornings, good food, and the people who matter most.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#reserve">Reserve</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Visit</div>
+      <ul class="footer-links">
+        <li><a href="#">KAFD, Riyadh</a></li>
+        <li><a href="#">Dubai DIFC</a></li>
+        <li><a href="#">All Locations</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Connect</div>
+      <ul class="footer-links">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Tasha's Café. All rights reserved.</div>
+    <div class="social-links">
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+  });
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
